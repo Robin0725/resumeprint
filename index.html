@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumePrint — Free Resume Builder Online. Print-Ready, ATS-Friendly, No Sign-Up.</title>
+<meta name="description" content="Build a clean, ATS-friendly resume online for free. Live A4 preview, classic template, print or save as PDF — all in your browser, no upload, no account.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f5f7fb;--panel:#ffffff;--border:#dee4f0;--text:#1a2235;--muted:#69748e;--accent:#2563eb;--green:#16a34a}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.logo{font-weight:800;font-size:18px;text-decoration:none;color:var(--text)}
+.logo span{color:var(--accent)}
+.pill{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:99px;padding:4px 12px;background:var(--panel)}
+.hero{text-align:center;padding:30px 16px 8px;max-width:760px;margin:0 auto}
+.hero h1{font-size:30px;letter-spacing:-.5px}
+.hero p{color:var(--muted);margin-top:6px;font-size:15px}
+.wrap{max-width:1200px;margin:0 auto;padding:18px 16px 40px}
+.app{display:grid;grid-template-columns:420px 1fr;gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
+.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.panel h2:first-of-type{margin-top:0}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:8px 0 3px}
+input[type=text],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:14px;color:var(--text);background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+textarea{resize:vertical;min-height:60px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.entry{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;background:#fafbfe;position:relative}
+.entry .del{position:absolute;top:8px;right:8px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:15px;border-radius:6px;padding:2px 6px}
+.entry .del:hover{color:#dc2626;background:#fee2e2}
+.add-sec{background:none;border:1px dashed var(--border);color:var(--accent);width:100%;padding:8px;border-radius:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.add-sec:hover{border-color:var(--accent);background:#eff6ff}
+button.action{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:filter .15s,background .15s}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{filter:brightness(1.12)}
+.btn-ghost{background:#eef1f8;color:var(--text)}
+.btn-ghost:hover{background:#e2e7f3}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.scheme-row{display:flex;gap:8px;margin-top:4px}
+.scheme-btn{flex:1;border:2px solid var(--border);border-radius:10px;padding:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:#fff;display:flex;align-items:center;gap:8px;justify-content:center}
+.scheme-btn:hover{border-color:var(--accent)}
+.scheme-btn.on{border-color:var(--accent);background:#eff6ff}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+/* resume sheet */
+.preview-col{min-width:0}
+#sheet{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 6px 24px rgba(20,30,60,.08);padding:48px 54px;max-width:820px;margin:0 auto;min-height:760px;font-size:13.5px;color:#222;--rc:#1d4ed8}
+#sheet.charcoal{--rc:#374151}
+#sheet .r-name{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:700;color:var(--rc);letter-spacing:.3px}
+#sheet .r-title{font-size:15px;color:#444;margin-top:2px}
+#sheet .r-contact{font-size:12px;color:#555;margin-top:8px;border-bottom:2px solid var(--rc);padding-bottom:12px}
+#sheet .r-contact span+span:before{content:" · "}
+#sheet h3{font-family:Georgia,"Times New Roman",serif;font-size:15px;color:var(--rc);text-transform:uppercase;letter-spacing:.1em;margin:20px 0 8px;border-bottom:1px solid #ddd;padding-bottom:3px}
+#sheet .job{margin-bottom:12px}
+#sheet .job-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#sheet .job-role{font-weight:700}
+#sheet .job-co{color:#444}
+#sheet .job-dates{color:#666;font-size:12px;white-space:nowrap}
+#sheet ul{margin:4px 0 0 18px}
+#sheet li{margin-bottom:2px}
+#sheet .skills span{display:inline-block;background:#f1f4f9;border:1px solid #e1e6ef;border-radius:6px;padding:2px 9px;margin:0 5px 5px 0;font-size:12px}
+#sheet.charcoal .skills span{background:#f3f4f6;border-color:#e5e7eb}
+#sheet .empty{color:#9aa3b8;text-align:center;padding:60px 20px;font-size:14px}
+/* FAQ + footer */
+.faq{max-width:760px;margin:30px auto;padding:0 16px}
+.faq h2{font-size:22px;margin-bottom:12px}
+details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer;font-size:14.5px}
+details p{margin-top:8px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--border);padding:26px 16px 80px;text-align:center;color:var(--muted);font-size:13px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;max-width:820px;margin:10px auto 16px}
+footer a{color:var(--accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:960px){.app{grid-template-columns:1fr}.hero h1{font-size:24px}#sheet{padding:28px 22px}}
+@media print{
+  body *{visibility:hidden}
+  #sheet,#sheet *{visibility:visible}
+  #sheet{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;box-shadow:none;border-radius:0;padding:0;min-height:0}
+  header,footer,.hero,.faq{display:none}
+  @page{margin:15mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./">Resume<span>Print</span></a>
+  <span class="pill">ATS-friendly · runs in your browser</span>
+</header>
+
+<section class="hero">
+  <h1>Free Resume Builder — Print-Ready &amp; ATS-Friendly</h1>
+  <p>Type your details, see a live A4 preview in a clean classic template, then print or save as PDF. No account, no upload — your resume stays on your device.</p>
+</section>
+
+<div class="wrap">
+<div class="app">
+  <div class="panel" id="form">
+    <h2>Basics</h2>
+    <div class="row2">
+      <div><label for="fName">Full name</label><input type="text" id="fName" data-k="name" placeholder="Jane Doe"></div>
+      <div><label for="fTitle">Job title</label><input type="text" id="fTitle" data-k="title" placeholder="Product Designer"></div>
+    </div>
+    <div class="row2">
+      <div><label for="fEmail">Email</label><input type="text" id="fEmail" data-k="email" placeholder="jane@email.com"></div>
+      <div><label for="fPhone">Phone</label><input type="text" id="fPhone" data-k="phone" placeholder="+1 555 010 2233"></div>
+    </div>
+    <div class="row2">
+      <div><label for="fLoc">Location</label><input type="text" id="fLoc" data-k="loc" placeholder="Berlin, Germany"></div>
+      <div><label for="fSite">Website / LinkedIn</label><input type="text" id="fSite" data-k="site" placeholder="linkedin.com/in/janedoe"></div>
+    </div>
+    <label for="fSummary">Professional summary</label>
+    <textarea id="fSummary" data-k="summary" placeholder="Two or three sentences about your strengths and experience."></textarea>
+
+    <h2>Experience</h2>
+    <div id="expBox"></div>
+    <button type="button" class="add-sec" id="addExp">+ Add experience</button>
+
+    <h2>Education</h2>
+    <div id="eduBox"></div>
+    <button type="button" class="add-sec" id="addEdu">+ Add education</button>
+
+    <h2>Skills</h2>
+    <label for="fSkills">Skills (comma-separated)</label>
+    <input type="text" id="fSkills" data-k="skills" placeholder="Figma, HTML/CSS, User research">
+
+    <h2>Color scheme</h2>
+    <div class="scheme-row">
+      <button type="button" class="scheme-btn" data-scheme="blue"><span class="dot" style="background:#1d4ed8"></span>Classic Blue</button>
+      <button type="button" class="scheme-btn" data-scheme="charcoal"><span class="dot" style="background:#374151"></span>Charcoal</button>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="action btn-accent" id="printBtn">🖨 Print / Save as PDF</button>
+      <button type="button" class="action btn-ghost" id="exampleBtn">Load example</button>
+      <button type="button" class="action btn-ghost" id="clearBtn">Clear</button>
+    </div>
+  </div>
+
+  <div class="preview-col">
+    <div id="sheet" aria-label="Resume preview"></div>
+  </div>
+</div>
+</div>
+
+<section class="faq">
+  <h2>FAQ</h2>
+  <details><summary>Is this resume builder really free?</summary><p>Yes. No account, no paywall, no watermark. Fill in the form and print or save your resume as a PDF straight from your browser.</p></details>
+  <details><summary>Is the template ATS-friendly?</summary><p>Yes. It is a classic single-column layout with real text, clear headings and no tables, columns, icons or graphics — exactly what applicant tracking systems parse best.</p></details>
+  <details><summary>How do I save my resume as a PDF?</summary><p>Click "Print / Save as PDF" and choose "Save as PDF" as the destination in your browser's print dialog. Only the resume sheet is printed — no page chrome.</p></details>
+  <details><summary>Is it safe to build a resume online?</summary><p>Here, yes. Everything runs locally in your browser. Your personal details are never uploaded — they are saved only to your own browser's local storage so you can come back and edit later.</p></details>
+  <details><summary>Can I list multiple jobs and degrees?</summary><p>Yes. Add as many experience and education entries as you need; each one can be removed individually. Bullet points go one per line.</p></details>
+</section>
+
+<footer>
+  <div><b>More free tools</b></div>
+  <div class="links">
+    <a href="https://robin0725.github.io/subkit/" target="_blank">SubKit — fix subtitle timing</a>
+    <a href="https://robin0725.github.io/foreverqr/" target="_blank">ForeverQR — permanent QR codes</a>
+    <a href="https://robin0725.github.io/fillsign/" target="_blank">FillSign — fill &amp; sign PDFs</a>
+    <a href="https://robin0725.github.io/shotgloss/" target="_blank">ShotGloss — polish screenshots</a>
+    <a href="https://robin0725.github.io/invoicemint/" target="_blank">InvoiceMint — invoice generator</a>
+    <a href="https://robin0725.github.io/emailsigpro/" target="_blank">EmailSigPro — email signatures</a>
+    <a href="https://robin0725.github.io/tipsplit/" target="_blank">TipSplit — tip calculator</a>
+    <a href="https://robin0725.github.io/wordcounta/" target="_blank">WordCounta — word counter</a>
+    <a href="https://robin0725.github.io/datediffer/" target="_blank">DateDiffer — date calculator</a>
+    <a href="https://robin0725.github.io/passforge/" target="_blank">PassForge — password generator</a>
+  </div>
+  <div>© 2026 · Runs entirely in your browser. Your files never leave your device.</div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='resumeprint_v1';
+  function defState(){return{name:'',title:'',email:'',phone:'',loc:'',site:'',summary:'',skills:'',scheme:'blue',exp:[],edu:[]};}
+  var S=defState();
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){S=Object.assign(defState(),p);if(!Array.isArray(S.exp))S.exp=[];if(!Array.isArray(S.edu))S.edu=[];}}
+  }catch(e){}
+  if(!S.exp.length)S.exp.push({co:'',role:'',start:'',end:'',bullets:''});
+  if(!S.edu.length)S.edu.push({school:'',degree:'',start:'',end:''});
+
+  var EXAMPLE={
+    name:'Jane Doe',title:'Senior Product Designer',email:'jane.doe@email.com',phone:'+1 555 010 2233',
+    loc:'Austin, TX',site:'linkedin.com/in/janedoe',
+    summary:'Product designer with 8 years of experience shipping B2B SaaS products from research to launch. Led design for tools used by 40k+ teams; comfortable owning end-to-end flows, design systems and cross-functional delivery.',
+    skills:'Figma, Design systems, User research, Prototyping, HTML/CSS, Accessibility, A/B testing',
+    scheme:S.scheme||'blue',
+    exp:[
+      {co:'Brightlane Software',role:'Senior Product Designer',start:'Mar 2021',end:'Present',bullets:'Led redesign of onboarding flow, lifting activation from 31% to 47% in two quarters\nBuilt and maintained a 120-component design system adopted by 4 product teams\nRan 60+ user interviews and usability tests to shape the 2024 roadmap'},
+      {co:'Nimbus Analytics',role:'Product Designer',start:'Jun 2018',end:'Feb 2021',bullets:'Shipped dashboard builder used by 12k customers; reduced support tickets by 22%\nPartnered with engineering to cut design-to-dev handoff time in half'},
+      {co:'Freelance',role:'UI/UX Designer',start:'2016',end:'2018',bullets:'Delivered web and mobile design projects for 15+ startups and agencies'}
+    ],
+    edu:[
+      {school:'University of Texas at Austin',degree:'B.S. in Human-Computer Interaction',start:'2012',end:'2016'}
+    ]
+  };
+
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var debTimer=null;
+  function trackEdit(){clearTimeout(debTimer);debTimer=setTimeout(function(){if(window.PFB)PFB.action('field_edit');},900);}
+
+  /* ---------- form render ---------- */
+  var expBox=document.getElementById('expBox'),eduBox=document.getElementById('eduBox');
+  function fillStatic(){
+    document.querySelectorAll('[data-k]').forEach(function(el){el.value=S[el.getAttribute('data-k')];});
+    document.querySelectorAll('.scheme-btn').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-scheme')===S.scheme);});
+  }
+  function renderExp(){
+    expBox.innerHTML=S.exp.map(function(x,i){
+      return '<div class="entry" data-sec="exp" data-i="'+i+'">'+
+        '<button type="button" class="del" title="Remove" aria-label="Remove entry">✕</button>'+
+        '<div class="row2"><div><label>Company</label><input type="text" data-f="co" value="'+esc(x.co)+'" placeholder="Company"></div>'+
+        '<div><label>Role</label><input type="text" data-f="role" value="'+esc(x.role)+'" placeholder="Job title"></div></div>'+
+        '<div class="row2"><div><label>Start</label><input type="text" data-f="start" value="'+esc(x.start)+'" placeholder="Jan 2021"></div>'+
+        '<div><label>End</label><input type="text" data-f="end" value="'+esc(x.end)+'" placeholder="Present"></div></div>'+
+        '<label>Bullet points (one per line)</label><textarea data-f="bullets" placeholder="Achievement or responsibility per line">'+esc(x.bullets)+'</textarea></div>';
+    }).join('');
+  }
+  function renderEdu(){
+    eduBox.innerHTML=S.edu.map(function(x,i){
+      return '<div class="entry" data-sec="edu" data-i="'+i+'">'+
+        '<button type="button" class="del" title="Remove" aria-label="Remove entry">✕</button>'+
+        '<div class="row2"><div><label>School</label><input type="text" data-f="school" value="'+esc(x.school)+'" placeholder="University"></div>'+
+        '<div><label>Degree</label><input type="text" data-f="degree" value="'+esc(x.degree)+'" placeholder="B.S. in ..."></div></div>'+
+        '<div class="row2"><div><label>Start</label><input type="text" data-f="start" value="'+esc(x.start)+'" placeholder="2014"></div>'+
+        '<div><label>End</label><input type="text" data-f="end" value="'+esc(x.end)+'" placeholder="2018"></div></div></div>';
+    }).join('');
+  }
+
+  /* ---------- preview ---------- */
+  var sheet=document.getElementById('sheet');
+  function dates(a,b){return a||b?esc(a||'')+(a&&b?' – ':'')+esc(b||''):'';}
+  function renderPreview(){
+    sheet.className=S.scheme==='charcoal'?'charcoal':'';
+    var hasAny=S.name||S.title||S.summary||S.skills||S.exp.some(function(x){return x.co||x.role;})||S.edu.some(function(x){return x.school;});
+    if(!hasAny){sheet.innerHTML='<div class="empty">Your resume preview will appear here.<br>Start typing on the left, or click "Load example".</div>';return;}
+    var contact=[S.email,S.phone,S.loc,S.site].filter(Boolean).map(function(v){return '<span>'+esc(v)+'</span>';}).join('');
+    var html='<div class="r-name">'+(esc(S.name)||'Your Name')+'</div>'+
+      (S.title?'<div class="r-title">'+esc(S.title)+'</div>':'')+
+      '<div class="r-contact">'+(contact||'<span>Add your contact details</span>')+'</div>';
+    if(S.summary)html+='<h3>Summary</h3><div>'+esc(S.summary)+'</div>';
+    var jobs=S.exp.filter(function(x){return x.co||x.role||x.bullets;});
+    if(jobs.length){
+      html+='<h3>Experience</h3>'+jobs.map(function(x){
+        var bullets=(x.bullets||'').split('\n').map(function(l){return l.trim();}).filter(Boolean);
+        return '<div class="job"><div class="job-head"><div><span class="job-role">'+esc(x.role||'Role')+'</span>'+(x.co?'<span class="job-co"> — '+esc(x.co)+'</span>':'')+'</div>'+
+          '<span class="job-dates">'+dates(x.start,x.end)+'</span></div>'+
+          (bullets.length?'<ul>'+bullets.map(function(b){return '<li>'+esc(b)+'</li>';}).join('')+'</ul>':'')+'</div>';
+      }).join('');
+    }
+    var schools=S.edu.filter(function(x){return x.school||x.degree;});
+    if(schools.length){
+      html+='<h3>Education</h3>'+schools.map(function(x){
+        return '<div class="job"><div class="job-head"><div><span class="job-role">'+esc(x.school||'School')+'</span>'+(x.degree?'<span class="job-co"> — '+esc(x.degree)+'</span>':'')+'</div>'+
+          '<span class="job-dates">'+dates(x.start,x.end)+'</span></div></div>';
+      }).join('');
+    }
+    var sk=(S.skills||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
+    if(sk.length)html+='<h3>Skills</h3><div class="skills">'+sk.map(function(s){return '<span>'+esc(s)+'</span>';}).join('')+'</div>';
+    sheet.innerHTML=html;
+  }
+
+  /* ---------- events ---------- */
+  document.getElementById('form').addEventListener('input',function(e){
+    var t=e.target,k=t.getAttribute('data-k'),f=t.getAttribute('data-f');
+    if(k){S[k]=t.value;}
+    else if(f){
+      var entry=t.closest('.entry');if(!entry)return;
+      var arr=S[entry.getAttribute('data-sec')],i=+entry.getAttribute('data-i');
+      if(arr&&arr[i])arr[i][f]=t.value;
+    } else return;
+    save();renderPreview();trackEdit();
+  });
+  document.getElementById('form').addEventListener('click',function(e){
+    var del=e.target.closest('.entry .del');
+    if(del){
+      var entry=del.closest('.entry'),sec=entry.getAttribute('data-sec'),i=+entry.getAttribute('data-i');
+      S[sec].splice(i,1);
+      if(sec==='exp'){if(!S.exp.length)S.exp.push({co:'',role:'',start:'',end:'',bullets:''});renderExp();}
+      else{if(!S.edu.length)S.edu.push({school:'',degree:'',start:'',end:''});renderEdu();}
+      save();renderPreview();return;
+    }
+    var sb=e.target.closest('.scheme-btn');
+    if(sb){S.scheme=sb.getAttribute('data-scheme');save();fillStatic();renderPreview();}
+  });
+  document.getElementById('addExp').addEventListener('click',function(){
+    S.exp.push({co:'',role:'',start:'',end:'',bullets:''});save();renderExp();renderPreview();
+    if(window.PFB)PFB.action('section_add',{type:'experience'});
+    var f=expBox.querySelector('.entry:last-child input');if(f)f.focus();
+  });
+  document.getElementById('addEdu').addEventListener('click',function(){
+    S.edu.push({school:'',degree:'',start:'',end:''});save();renderEdu();renderPreview();
+    if(window.PFB)PFB.action('section_add',{type:'education'});
+    var f=eduBox.querySelector('.entry:last-child input');if(f)f.focus();
+  });
+  document.getElementById('printBtn').addEventListener('click',function(){
+    if(window.PFB)PFB.action('print',{exp:S.exp.length,edu:S.edu.length});
+    window.print();
+  });
+  document.getElementById('exampleBtn').addEventListener('click',function(){
+    S=JSON.parse(JSON.stringify(EXAMPLE));save();
+    fillStatic();renderExp();renderEdu();renderPreview();
+    if(window.PFB)PFB.action('load_example');
+  });
+  document.getElementById('clearBtn').addEventListener('click',function(){
+    if(!confirm('Clear the whole resume? This cannot be undone.'))return;
+    S=defState();S.exp.push({co:'',role:'',start:'',end:'',bullets:''});S.edu.push({school:'',degree:'',start:'',end:''});
+    try{localStorage.removeItem(KEY);}catch(e){}
+    fillStatic();renderExp();renderEdu();renderPreview();
+  });
+
+  fillStatic();renderExp();renderEdu();renderPreview();
+})();
+</script>
+
+<script>
+/* PulseFB v1 — embedded friction & feedback tracker. No backend, no cookies, privacy-friendly.
+   Inline this entire script at the end of <body>, replacing the repo placeholder with "Robin0725/resumeprint".
+   Key features:
+   - rage-click detection (3+ clicks in same spot within 800ms = user is stuck there)
+   - dead-click detection (click on non-interactive area that changed nothing)
+   - JS error capture
+   - key-action funnel via PFB.action('name', {...})
+   - events kept in localStorage ring buffer (last 600)
+   - rage click -> gentle nudge bar -> prefilled GitHub issue WITH auto-diagnostics attached
+   - floating "Feedback" button -> same prefilled issue
+   - owner dashboard: open page with ?debug=1 to see per-element click counts, rage hotspots, funnel
+*/
+(function () {
+  var REPO = 'Robin0725/resumeprint';
+  var KEY = 'pfb_v1';
+  var MAX = 600;
+  var buf = [];
+  try { buf = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { buf = []; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(buf.slice(-MAX))); } catch (e) {} }
+  function log(type, data) {
+    var ev = { t: Date.now(), type: type };
+    if (data) for (var k in data) ev[k] = data[k];
+    buf.push(ev); save();
+  }
+  function sel(el) {
+    if (!el || el === document || el === document.documentElement) return 'page';
+    var s = (el.tagName || '?').toLowerCase();
+    if (el.id) return s + '#' + el.id;
+    if (el.className && typeof el.className === 'string' && el.className.trim())
+      s += '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.');
+    var txt = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+    return txt ? s + '"' + txt + '"' : s;
+  }
+
+  log('pageview', { w: innerWidth, h: innerHeight, ref: document.referrer.slice(0, 60) });
+
+  /* clicks + rage + dead */
+  var recent = [];
+  document.addEventListener('click', function (e) {
+    var now = Date.now();
+    var interactive = e.target.closest('button,a,input,select,textarea,label,[role="button"],summary,[contenteditable]');
+    var target = interactive || e.target;
+    log('click', { el: sel(target), x: e.clientX, y: e.clientY });
+
+    recent = recent.filter(function (c) { return now - c.t < 800 && Math.hypot(c.x - e.clientX, c.y - e.clientY) < 30; });
+    recent.push({ t: now, x: e.clientX, y: e.clientY });
+    if (recent.length >= 3) {
+      log('rage', { el: sel(target), x: e.clientX, y: e.clientY, n: recent.length });
+      recent = [];
+      nudge(sel(target));
+    }
+    if (!interactive) {
+      var before = document.body.innerHTML.length;
+      setTimeout(function () {
+        if (Math.abs(document.body.innerHTML.length - before) < 3) log('deadclick', { el: sel(e.target) });
+      }, 600);
+    }
+  }, true);
+
+  window.addEventListener('error', function (e) {
+    log('jserror', { msg: String(e.message || e).slice(0, 140) });
+  });
+
+  /* public API: PFB.action('compress_done', {kb: 120}) */
+  window.PFB = {
+    action: function (name, data) { var d = data || {}; d.name = name; log('action', d); },
+    log: log
+  };
+
+  /* prefilled GitHub issue = feedback channel (works on any device, no backend) */
+  function openIssue(title) {
+    var lines = buf.slice(-25).map(function (e) { return JSON.stringify(e); }).join('\n');
+    var body = 'What were you trying to do?\n\n(write here)\n\n---\nAuto-diagnostics (recent events):\n```\n' + lines + '\n```';
+    var url = 'https://github.com/' + REPO + '/issues/new?title=' +
+      encodeURIComponent('[feedback] ' + title) + '&body=' + encodeURIComponent(body).slice(0, 6000);
+    window.open(url, '_blank');
+  }
+
+  /* rage nudge bar */
+  var nudged = false;
+  function nudge(el) {
+    if (nudged) return; nudged = true;
+    log('nudge_shown', { el: el });
+    var bar = document.createElement('div');
+    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#1a2235;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:99999;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw';
+    bar.innerHTML = 'Something not working there? <button style="background:#7c3aed;color:#fff;border:0;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px">Tell us</button><button style="background:none;border:0;color:#9aa3b8;cursor:pointer;font-size:13px">Dismiss</button>';
+    var btns = bar.querySelectorAll('button');
+    btns[0].onclick = function () { log('nudge_report', { el: el }); openIssue('Stuck on: ' + el); bar.remove(); };
+    btns[1].onclick = function () { log('nudge_dismiss', { el: el }); bar.remove(); };
+    document.body.appendChild(bar);
+    setTimeout(function () { if (bar.parentNode) bar.remove(); }, 15000);
+  }
+
+  /* floating feedback button */
+  var fb = document.createElement('button');
+  fb.textContent = '💬 Feedback';
+  fb.setAttribute('aria-label', 'Send feedback');
+  fb.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:99998;background:#fff;border:1px solid #dee4f0;border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(20,30,60,.12);color:#1a2235';
+  fb.onclick = function () { log('feedback_open', {}); openIssue('User feedback'); };
+  document.body.appendChild(fb);
+
+  /* ?debug=1 owner dashboard */
+  if (/[?&]debug=1/.test(location.search)) {
+    var agg = { pageview: 0, click: {}, rage: {}, deadclick: {}, jserror: {}, action: {} };
+    buf.forEach(function (e) {
+      if (e.type === 'pageview') agg.pageview++;
+      else if (e.type === 'click') agg.click[e.el] = (agg.click[e.el] || 0) + 1;
+      else if (e.type === 'rage') agg.rage[e.el] = (agg.rage[e.el] || 0) + 1;
+      else if (e.type === 'deadclick') agg.deadclick[e.el] = (agg.deadclick[e.el] || 0) + 1;
+      else if (e.type === 'jserror') agg.jserror[e.msg] = (agg.jserror[e.msg] || 0) + 1;
+      else if (e.type === 'action') agg.action[e.name] = (agg.action[e.name] || 0) + 1;
+    });
+    function rows(obj, color) {
+      return Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; }).slice(0, 12)
+        .map(function (k) { return '<tr><td style="padding:3px 8px;color:' + (color || '#1a2235') + '">' + k.replace(/</g, '&lt;') + '</td><td style="padding:3px 8px;text-align:right;font-weight:700">' + obj[k] + '</td></tr>'; }).join('') || '<tr><td style="padding:3px 8px;color:#9aa3b8">none</td></tr>';
+    }
+    var panel = document.createElement('div');
+    panel.style.cssText = 'position:fixed;top:10px;right:10px;width:340px;max-height:86vh;overflow:auto;background:#fff;border:1px solid #dee4f0;border-radius:14px;box-shadow:0 12px 40px rgba(20,30,60,.2);z-index:100000;font-size:12px;padding:14px;color:#1a2235;font-family:ui-monospace,Menlo,monospace';
+    panel.innerHTML =
+      '<div style="font-weight:800;font-size:14px;margin-bottom:8px">PulseFB — this device (' + buf.length + ' events, ' + agg.pageview + ' visits)</div>' +
+      '<div style="font-weight:700;color:#dc2626;margin-top:8px">🔥 Rage clicks (problem spots)</div><table>' + rows(agg.rage, '#dc2626') + '</table>' +
+      '<div style="font-weight:700;color:#d97706;margin-top:8px">💀 Dead clicks</div><table>' + rows(agg.deadclick, '#d97706') + '</table>' +
+      '<div style="font-weight:700;margin-top:8px">🖱 Top clicked</div><table>' + rows(agg.click) + '</table>' +
+      '<div style="font-weight:700;margin-top:8px">⚡ Key actions</div><table>' + rows(agg.action, '#16a34a') + '</table>' +
+      '<div style="font-weight:700;color:#dc2626;margin-top:8px">🐞 JS errors</div><table>' + rows(agg.jserror, '#dc2626') + '</table>' +
+      '<div style="margin-top:10px;display:flex;gap:8px">' +
+      '<button id="pfbExp" style="flex:1;padding:6px;border:1px solid #dee4f0;border-radius:8px;background:#f5f7fb;cursor:pointer">Export JSON</button>' +
+      '<button id="pfbClr" style="flex:1;padding:6px;border:1px solid #dee4f0;border-radius:8px;background:#f5f7fb;cursor:pointer">Clear</button></div>';
+    document.body.appendChild(panel);
+    panel.querySelector('#pfbExp').onclick = function () {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(buf, null, 1)], { type: 'application/json' }));
+      a.download = 'pulsefb-events.json'; a.click();
+    };
+    panel.querySelector('#pfbClr').onclick = function () { localStorage.removeItem(KEY); location.reload(); };
+  }
+})();
+</script>
+</body>
+</html>
